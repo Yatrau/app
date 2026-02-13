@@ -381,6 +381,13 @@ async def get_investments(current_user: User = Depends(get_current_user)):
     investments = await db.investments.find({"user_id": current_user.user_id}, {"_id": 0}).sort("purchase_date", -1).to_list(1000)
     return [Investment(**inv) for inv in investments]
 
+@api_router.get("/investments/{investment_id}", response_model=Investment)
+async def get_investment(investment_id: str, current_user: User = Depends(get_current_user)):
+    investment = await db.investments.find_one({"investment_id": investment_id, "user_id": current_user.user_id}, {"_id": 0})
+    if not investment:
+        raise HTTPException(status_code=404, detail="Investment not found")
+    return Investment(**investment)
+
 @api_router.put("/investments/{investment_id}", response_model=Investment)
 async def update_investment(investment_id: str, investment_update: InvestmentUpdate, current_user: User = Depends(get_current_user)):
     investment = await db.investments.find_one({"investment_id": investment_id, "user_id": current_user.user_id})
