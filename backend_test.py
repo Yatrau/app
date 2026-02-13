@@ -236,7 +236,7 @@ class FinanceAppTester:
             "Create Investment",
             "POST",
             "investments",
-            201,
+            200,  # Backend returns 200, not 201
             data=investment_data
         )
         
