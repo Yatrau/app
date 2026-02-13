@@ -37,7 +37,11 @@ class FinanceAppTester:
     def run_test(self, name, method, endpoint, expected_status, data=None, files=None, use_session=False):
         """Run a single API test"""
         url = f"{self.api_url}/{endpoint}"
-        headers = {'Content-Type': 'application/json'}
+        headers = {}
+        
+        # Set content type for JSON requests
+        if not files:
+            headers['Content-Type'] = 'application/json'
         
         # Use session token or JWT token
         if use_session and self.session_token:
