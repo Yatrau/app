@@ -128,6 +128,8 @@ class FinanceAppTester:
 
     def test_auth_me(self):
         """Test getting current user info"""
+        print(f"🔍 Debug: Using token: {self.token[:20] if self.token else 'None'}...")
+        
         success, response = self.run_test(
             "Get Current User",
             "GET",
@@ -137,7 +139,10 @@ class FinanceAppTester:
         
         if success and 'user_id' in response:
             self.user_id = response['user_id']
+            print(f"🔍 Debug: Got user_id: {self.user_id}")
             return True
+        else:
+            print(f"🔍 Debug: Auth failed. Response: {response}")
         return False
 
     def test_expense_crud(self):
