@@ -124,9 +124,15 @@ def create_access_token(data: dict) -> str:
     to_encode.update({"exp": expire})
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
 
-async def get_current_user(authorization: Optional[str] = Cookie(None, alias="session_token"), token: Optional[str] = None) -> User:
-    # Check cookie first, then Authorization header
-    credentials = authorization or token
+async def get_current_user(authorization: Optional[str] = Header(None), session_token: Optional[str] = Cookie(None)) -> User:
+    # Check Authorization header first, then session cookie
+    credentials = None
+    
+    # Extract Bearer token from Authorization header
+    if authorization and authorization.startswith("Bearer "):
+        credentials = authorization.split(" ")[1]
+    elif session_token:
+        credentials = session_token
     
     if not credentials:
         raise HTTPException(status_code=401, detail="Not authenticated")
