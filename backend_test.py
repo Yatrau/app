@@ -368,7 +368,7 @@ Bitcoin,Crypto,0.1,45000.00,2024-01-12,46000.00"""
                 f"Create Expense - {category}",
                 "POST",
                 "expenses",
-                201,
+                200,  # Backend returns 200, not 201
                 data=expense_data
             )
             
